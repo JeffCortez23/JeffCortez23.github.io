@@ -1250,11 +1250,44 @@ clean_wine_prefix() {
         }
       });
     });
+
+    // UX: close mobile menu on outside click or Escape
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+        navMenu.classList.remove('open');
+        const icon = navToggle.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        navMenu.classList.remove('open');
+        const icon = navToggle.querySelector('i');
+        if (icon) {
+          icon.classList.add('fa-bars');
+          icon.classList.remove('fa-xmark');
+        }
+      }
+    });
   }
 
   const sections = document.querySelectorAll('section[id]');
+  const progressBar = document.getElementById('scroll-progress-bar');
+
   window.addEventListener('scroll', () => {
     const scrollY = window.pageYOffset;
+
+    // Update brutalist reading progress bar
+    if (progressBar) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, (scrollY / maxScroll) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
       const sectionTop = current.offsetTop - 100;
@@ -1269,4 +1302,281 @@ clean_wine_prefix() {
       }
     });
   }, { passive: true });
+
+  // =========================================================================
+  // 14. BRUTALIST SCROLL-REVEAL POP-IN ANIMATIONS (BELOW THE FOLD ONLY)
+  // =========================================================================
+  const revealTargets = document.querySelectorAll('.section .nb-card, .section .section-header, .section .timeline-item');
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('nb-revealed');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+    revealTargets.forEach((el) => {
+      el.classList.add('nb-reveal-init');
+      revealObs.observe(el);
+    });
+  }
+
+  // =========================================================================
+  // 15. SHAKE 3D BUTTON (TRIGGERS THREE.JS PHYSICS BURST)
+  // =========================================================================
+  const burst3dBtn = document.getElementById('burst-3d-btn');
+  if (burst3dBtn) {
+    burst3dBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (typeof window.triggerNeobrutalistBurst === 'function') {
+        window.triggerNeobrutalistBurst();
+      }
+      if (isSoundEnabled) playTone(520, 'square', 0.12, 0.05);
+      burst3dBtn.classList.add('shaking');
+      setTimeout(() => burst3dBtn.classList.remove('shaking'), 320);
+    });
+  }
+
+  // =========================================================================
+  // 16. LIVE GITHUB API AUTO-SYNC (@JeffCortez23)
+  // =========================================================================
+  const GH_USER = 'JeffCortez23';
+  const GH_CACHE_KEY = 'gh_sync_jeffcortez23_v1';
+  const GH_CACHE_TTL = 15 * 60 * 1000; // 15 min cache
+
+  function formatRelativePush(isoDate) {
+    if (!isoDate) return currentLang === 'es' ? 'Activo' : 'Active';
+    const diffMs = Date.now() - new Date(isoDate).getTime();
+    const diffDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+    if (diffDays === 0) return currentLang === 'es' ? 'Hoy' : 'Today';
+    if (diffDays === 1) return currentLang === 'es' ? 'Ayer' : '1d ago';
+    if (diffDays < 30) return currentLang === 'es' ? `Hace ${diffDays}d` : `${diffDays}d ago`;
+    const months = Math.floor(diffDays / 30);
+    return currentLang === 'es' ? `Hace ${months}m` : `${months}mo ago`;
+  }
+
+  function detectCategory(repo) {
+    const text = `${repo.name} ${repo.description || ''} ${repo.language || ''} ${(repo.topics || []).join(' ')}`.toLowerCase();
+    if (/kotlin|android|flutter|mobile|dart/.test(text)) return 'mobile';
+    if (/hyprland|omarchy|linux|qml|bash|shell|arch|wayland|steam|wine|proton/.test(text)) return 'linux';
+    if (/arduino|robot|iot|esp32|sensor|c\+\+/.test(text)) return 'hardware';
+    return 'web';
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function renderGitHubData(user, repos) {
+    const ownRepos = repos.filter(r => !r.fork);
+    const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+
+    // 1. Update Stat Cards
+    const reposEl = document.getElementById('gh-repos-count');
+    const starsEl = document.getElementById('gh-stars-count');
+    const activityEl = document.getElementById('gh-activity-val');
+    const followersEl = document.getElementById('gh-followers-count');
+    const syncText = document.getElementById('gh-sync-text');
+
+    if (reposEl && typeof user.public_repos === 'number') {
+      reposEl.textContent = `${user.public_repos}`;
+    }
+    if (starsEl) {
+      starsEl.textContent = `${totalStars} ★`;
+    }
+    if (followersEl && typeof user.followers === 'number') {
+      followersEl.textContent = `${user.followers}`;
+    }
+    if (activityEl && ownRepos.length > 0) {
+      const latestPush = ownRepos
+        .map(r => r.pushed_at)
+        .filter(Boolean)
+        .sort((a, b) => new Date(b) - new Date(a))[0];
+      activityEl.textContent = formatRelativePush(latestPush);
+    }
+    if (syncText) {
+      syncText.textContent = currentLang === 'es' ? 'SINCRONIZADO EN VIVO • GITHUB' : 'LIVE SYNCED • GITHUB API';
+    }
+
+    // 2. Update Real Language Distribution Bar
+    const langCounts = {};
+    ownRepos.forEach(r => {
+      if (r.language) {
+        langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+      }
+    });
+    const totalLangRepos = Object.values(langCounts).reduce((a, b) => a + b, 0);
+    const topLangs = Object.entries(langCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5);
+
+    if (totalLangRepos > 0 && topLangs.length > 0) {
+      const nbColors = ['#38BDF8', '#C4B5FD', '#A3E635', '#FF6B4A', '#FFD600'];
+      const barEl = document.getElementById('gh-lang-bar');
+      const legendEl = document.getElementById('gh-lang-legend');
+
+      if (barEl && legendEl) {
+        let remaining = 100;
+        const segments = topLangs.map(([lang, count], idx) => {
+          const pct = idx === topLangs.length - 1
+            ? Math.max(1, remaining)
+            : Math.max(1, Math.round((count / totalLangRepos) * 100));
+          remaining -= pct;
+          return { lang, pct, color: nbColors[idx % nbColors.length] };
+        });
+
+        barEl.innerHTML = segments
+          .map(s => `<span style="width: ${s.pct}%; background: ${s.color};" title="${escapeHtml(s.lang)} (${s.pct}%)"></span>`)
+          .join('');
+        legendEl.innerHTML = segments
+          .map(s => `<span><span class="dot-ind" style="background: ${s.color};"></span> ${escapeHtml(s.lang)} ${s.pct}%</span>`)
+          .join('');
+      }
+    }
+
+    // 3. Enrich Existing Featured Project Cards with Live Stars & Forks
+    const repoMap = {};
+    ownRepos.forEach(r => {
+      repoMap[r.name.toLowerCase()] = r;
+    });
+
+    const featuredRepoNames = new Set([
+      'unamconnect', 'unamride', 'omarchy-vibez', 'omarchy-projector-cast',
+      'lechubot', 'fix_sims_4_linux', 'jeffcortez23.github.io', 'jeffcortez23'
+    ]);
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      const cloneBtn = card.querySelector('.quick-clone-btn');
+      if (!cloneBtn) return;
+      const repoUrl = cloneBtn.getAttribute('data-repo') || '';
+      const match = repoUrl.match(/\/([^/]+?)(?:\.git)?$/);
+      if (!match) return;
+      const repoData = repoMap[match[1].toLowerCase()];
+      if (!repoData) return;
+
+      const folderEl = card.querySelector('.project-folder');
+      if (folderEl && !folderEl.querySelector('.gh-live-meta')) {
+        const meta = document.createElement('span');
+        meta.className = 'gh-live-meta';
+        meta.innerHTML = `<span>★ ${repoData.stargazers_count}</span><span>⑂ ${repoData.forks_count}</span>`;
+        folderEl.appendChild(meta);
+      }
+    });
+
+    // 4. Auto-Append New Public Repos Discovered from GitHub
+    const projectsGrid = document.getElementById('projects-grid');
+    if (projectsGrid && !projectsGrid.dataset.ghAppended) {
+      const extraRepos = ownRepos
+        .filter(r => !featuredRepoNames.has(r.name.toLowerCase()))
+        .slice(0, 6);
+
+      const barPalette = ['nb-cyan', 'nb-lime', 'nb-coral', 'nb-lilac', 'nb-yellow'];
+      extraRepos.forEach((repo, i) => {
+        const category = detectCategory(repo);
+        const year = repo.pushed_at ? new Date(repo.pushed_at).getFullYear() : 2026;
+        const barColor = barPalette[i % barPalette.length];
+        const desc = repo.description
+          ? escapeHtml(repo.description)
+          : (currentLang === 'es'
+            ? 'Repositorio open-source sincronizado automáticamente desde GitHub.'
+            : 'Open-source repository synced automatically from GitHub.');
+        const cloneUrl = repo.clone_url || `https://github.com/${GH_USER}/${repo.name}.git`;
+        const tags = [repo.language, ...(repo.topics || []).slice(0, 3)].filter(Boolean);
+        if (tags.length === 0) tags.push('Open Source');
+
+        const article = document.createElement('article');
+        article.className = 'project-card nb-card nb-white nb-revealed';
+        article.setAttribute('data-category', category);
+        article.innerHTML = `
+          <div class="project-window-bar ${barColor}">
+            <div class="window-dots">
+              <span class="w-dot w-red"></span>
+              <span class="w-dot w-yellow"></span>
+              <span class="w-dot w-green"></span>
+            </div>
+            <span class="window-path">~/github/${escapeHtml(repo.name)}</span>
+            <button class="quick-clone-btn" title="Copy git clone command" data-repo="${escapeHtml(cloneUrl)}">
+              <i class="fa-regular fa-clone"></i>
+            </button>
+          </div>
+          <div class="project-body">
+            <div class="project-header">
+              <div class="project-folder">
+                <i class="fa-brands fa-github"></i>
+                <span class="project-year">${year}</span>
+                <span class="gh-live-meta"><span>★ ${repo.stargazers_count}</span><span>⑂ ${repo.forks_count}</span></span>
+              </div>
+              <div class="project-links">
+                <span class="live-repo-tag">AUTO</span>
+                <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(repo.name)} GitHub">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">${escapeHtml(repo.name.replace(/[-_]/g, ' '))}</h3>
+            <p class="project-desc">${desc}</p>
+            <div class="project-tech-list">
+              ${tags.map(t => `<span class="clickable-skill" data-skill="${escapeHtml(t)}">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+
+        // Bind quick clone button on dynamically added card
+        const newCloneBtn = article.querySelector('.quick-clone-btn');
+        if (newCloneBtn) {
+          newCloneBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cmd = `git clone ${cloneUrl}`;
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(cmd);
+            }
+            if (isSoundEnabled) playTone(740, 'sine', 0.12, 0.05);
+            showToast(`✓ Copied: <code>${cmd}</code>`);
+          });
+        }
+
+        projectsGrid.appendChild(article);
+      });
+
+      projectsGrid.dataset.ghAppended = 'true';
+    }
+  }
+
+  async function syncGitHubData() {
+    try {
+      const cachedRaw = localStorage.getItem(GH_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (Date.now() - cached.timestamp < GH_CACHE_TTL && cached.user && cached.repos) {
+          renderGitHubData(cached.user, cached.repos);
+          return;
+        }
+      }
+
+      const [userRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${GH_USER}`),
+        fetch(`https://api.github.com/users/${GH_USER}/repos?sort=updated&per_page=100`)
+      ]);
+
+      if (!userRes.ok || !reposRes.ok) throw new Error('GitHub API rate limit or error');
+
+      const [user, repos] = await Promise.all([userRes.json(), reposRes.json()]);
+      localStorage.setItem(GH_CACHE_KEY, JSON.stringify({
+        timestamp: Date.now(),
+        user,
+        repos
+      }));
+      renderGitHubData(user, repos);
+    } catch (err) {
+      // Graceful fallback to static data if offline or rate-limited
+      const syncText = document.getElementById('gh-sync-text');
+      if (syncText) syncText.textContent = 'GITHUB SYNC READY';
+    }
+  }
+
+  syncGitHubData();
 });

@@ -26,24 +26,29 @@
   <meta property="twitter:image" content="assets/banner.png">
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23FFD600%22 stroke=%22%230F0F0F%22 stroke-width=%2210%22/><text x=%2250%22 y=%2274%22 text-anchor=%22middle%22 font-size=%2265%22>⚡</text></svg>">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <!-- Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="styles.css?v=2.2">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=4.0">
 </head>
 <body>
 
-  <!-- Liquid Ambient Glass Spotlight Cursor -->
-  <div id="ambient-spotlight" class="ambient-spotlight"></div>
+  <!-- Brutalist Scroll Progress Bar -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-  <!-- Three.js Ambient Canvas -->
+  <!-- Three.js Neobrutalism Canvas -->
   <canvas id="webgl-canvas"></canvas>
+
+  <!-- Floating 3D Interactive Trigger -->
+  <button id="burst-3d-btn" class="burst-3d-btn" title="Trigger 3D Physics Burst" aria-label="Trigger 3D Physics Burst">
+    <i class="fa-solid fa-cubes"></i> <span>SHAKE 3D</span>
+  </button>
 
   <!-- Notification Toast -->
   <div id="toast" class="toast" role="alert" aria-live="polite">Copied to clipboard!</div>
@@ -51,7 +56,7 @@
   <!-- Command Palette / Interactive Terminal Modal (Ctrl + K) -->
   <div id="cli-modal" class="cli-modal" aria-hidden="true" role="dialog" aria-label="Developer Terminal">
     <div class="cli-overlay" id="cli-overlay"></div>
-    <div class="cli-window liquid-card">
+    <div class="cli-window nb-card">
       <canvas id="matrix-canvas" class="matrix-canvas"></canvas>
       <div class="cli-header">
         <div class="cli-dots">
@@ -59,7 +64,7 @@
           <span class="dot yellow"></span>
           <span class="dot green"></span>
         </div>
-        <span class="cli-title"><i class="fa-solid fa-terminal"></i> developer@elyefris:~</span>
+        <span class="cli-title"><i class="fa-solid fa-terminal"></i> DEVELOPER@ELYEFRIS:~</span>
         <button class="cli-close" id="cli-close" aria-label="Close Terminal"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="cli-body" id="cli-body">
@@ -85,7 +90,7 @@
   <!-- Project Details & Multi-Tab Modal -->
   <div id="project-modal" class="project-modal" aria-hidden="true" role="dialog" aria-label="Project Details">
     <div class="project-modal-overlay" id="project-modal-overlay"></div>
-    <div class="project-modal-content liquid-card">
+    <div class="project-modal-content nb-card">
       <button class="project-modal-close" id="project-modal-close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
       <div id="project-modal-body">
         <!-- Injected dynamically via JavaScript with Tabbed Architecture / Code / Metrics -->
@@ -93,11 +98,11 @@
     </div>
   </div>
 
-  <!-- Floating Liquid Glass Navbar Dock -->
+  <!-- Neobrutalist Sticky Top Navbar -->
   <header class="navbar-wrapper">
-    <nav class="navbar liquid-dock container">
+    <nav class="navbar container">
       <a href="#hero" class="brand">
-        <span class="brand-code">&lt;</span>ElYefris<span class="brand-accent"> /&gt;</span>
+        <span class="brand-box">&lt;ElYefris /&gt;</span>
       </a>
 
       <div class="nav-menu" id="nav-menu">
@@ -108,9 +113,9 @@
         <a href="#experience" class="nav-link" data-i18n="nav.timeline">Timeline</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
         
-        <!-- Controls: Sound SFX & Language Toggle -->
+        <!-- Controls: Sound SFX, Language Toggle & Terminal -->
         <div class="nav-controls">
-          <button class="ctrl-btn" id="sfx-toggle" title="Toggle Sound FX (Web Audio synthesizer)">
+          <button class="ctrl-btn" id="sfx-toggle" title="Toggle Sound FX (Web Audio synthesizer)" aria-label="Toggle Sound FX">
             <i class="fa-solid fa-volume-xmark" id="sfx-icon"></i>
           </button>
 
@@ -120,13 +125,13 @@
             <span class="lang-code" id="lang-es">ES</span>
           </button>
 
-          <button class="cli-trigger-btn" id="cli-trigger" title="Open Developer Terminal (Ctrl + K)">
+          <button class="cli-trigger-btn" id="cli-trigger" title="Open Developer Terminal (Ctrl + K)" aria-label="Open Developer Terminal">
             <i class="fa-solid fa-terminal"></i>
             <span class="kbd-hint">^K</span>
           </button>
         </div>
 
-        <a href="CV_Renzo_Cortez_EN.pdf" download="CV_Renzo_Cortez_EN.pdf" class="btn btn-outline btn-sm" id="nav-cv-btn">
+        <a href="CV_Renzo_Cortez_EN.pdf" download="CV_Renzo_Cortez_EN.pdf" class="btn btn-yellow btn-sm" id="nav-cv-btn">
           <i class="fa-solid fa-file-arrow-down"></i> <span data-i18n="btn.resume">Resume</span>
         </a>
       </div>
@@ -145,50 +150,50 @@
       <div class="container hero-container">
         <div class="hero-content">
           
-          <div class="badge-status liquid-glass-pill">
+          <div class="badge-status nb-pill nb-lime">
             <span class="pulse-dot"></span>
             <span data-i18n="hero.status">Available for Software Engineering Internships</span>
           </div>
 
           <h1 class="hero-title">
-            <span data-i18n="hero.greeting">Hi, I'm</span> <span class="gradient-text">Jeffrey Cortez</span>
+            <span data-i18n="hero.greeting">Hi, I'm</span> <span class="hero-highlight">Jeffrey Cortez</span>
           </h1>
 
-          <div class="hero-terminal liquid-glass-card">
+          <div class="hero-terminal">
             <span class="prompt">$</span>
             <span id="typed-text" class="typed-text"></span>
-            <span class="cursor">|</span>
+            <span class="cursor">█</span>
           </div>
 
-          <p class="hero-desc" data-i18n="hero.desc">
+          <p class="hero-desc nb-card nb-white" data-i18n="hero.desc">
             Undergraduate in <strong>Systems & Computer Engineering</strong> at Universidad Nacional de Moquegua (UNAM). 
             Passionate about architecting responsive full-stack applications, native Android experiences, 
             and customized Linux desktop tooling.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
+            <a href="#projects" class="btn btn-yellow">
               <i class="fa-solid fa-code"></i> <span data-i18n="btn.projects">Explore Projects</span>
             </a>
-            <a href="CV_Renzo_Cortez_EN.pdf" download="CV_Renzo_Cortez_EN.pdf" class="btn btn-glass" id="hero-cv-btn">
+            <a href="CV_Renzo_Cortez_EN.pdf" download="CV_Renzo_Cortez_EN.pdf" class="btn btn-white" id="hero-cv-btn">
               <i class="fa-solid fa-file-pdf"></i> <span data-i18n="btn.download_cv">Download CV</span>
             </a>
-            <a href="#contact" class="btn btn-ghost">
+            <a href="#contact" class="btn btn-cyan">
               <span data-i18n="btn.contact">Get in Touch</span> <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
 
           <div class="social-links">
-            <a href="https://github.com/JeffCortez23" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub" class="liquid-social">
+            <a href="https://github.com/JeffCortez23" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub" class="nb-social">
               <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://www.linkedin.com/in/jeff-cortez-6b4407338/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" class="liquid-social">
+            <a href="https://www.linkedin.com/in/jeff-cortez-6b4407338/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn" class="nb-social">
               <i class="fa-brands fa-linkedin-in"></i>
             </a>
-            <a href="mailto:jeffcortez2305@gmail.com" aria-label="Send Email" title="Email" class="liquid-social">
+            <a href="mailto:jeffcortez2305@gmail.com" aria-label="Send Email" title="Email" class="nb-social">
               <i class="fa-regular fa-envelope"></i>
             </a>
-            <a href="https://orcid.org/0009-0003-3692-7916" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID" class="liquid-social">
+            <a href="https://orcid.org/0009-0003-3692-7916" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID" class="nb-social">
               <i class="fa-brands fa-orcid"></i>
             </a>
           </div>
@@ -196,38 +201,72 @@
         </div>
 
         <div class="hero-visual">
-          <div class="avatar-card tilt-element liquid-card">
-            <div class="avatar-ring">
-              <img src="assets/avatar.png" alt="Jeffrey Cortez Avatar" class="avatar-img" width="280" height="280">
+          <div class="avatar-card nb-card nb-yellow">
+            <div class="avatar-card-bar">
+              <span>USER_ID: ELYEFRIS</span>
+              <span class="bar-dots">■ ■ ■</span>
             </div>
-            <div class="floating-badge badge-1 liquid-glass-pill">
-              <i class="fa-brands fa-react text-cyan"></i> React & Node
+            <div class="avatar-frame">
+              <img src="assets/avatar.png" alt="Jeffrey Cortez Avatar" class="avatar-img" width="290" height="290">
             </div>
-            <div class="floating-badge badge-2 liquid-glass-pill">
-              <i class="fa-brands fa-android text-emerald"></i> Kotlin & Mobile
+            <div class="floating-badge badge-1 nb-cyan">
+              <i class="fa-brands fa-react"></i> React & Node
             </div>
-            <div class="floating-badge badge-3 liquid-glass-pill">
-              <i class="fa-brands fa-linux text-amber"></i> Linux / Hyprland
+            <div class="floating-badge badge-2 nb-lime">
+              <i class="fa-brands fa-android"></i> Kotlin & Mobile
+            </div>
+            <div class="floating-badge badge-3 nb-coral">
+              <i class="fa-brands fa-linux"></i> Linux / Hyprland
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Liquid Glass Bento Grid: About & Live Status -->
+    <!-- Kinetic Neobrutalist Marquee Ticker -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FULL-STACK ENGINEERING</span>
+        <span class="star">★</span>
+        <span>KOTLIN & ANDROID</span>
+        <span class="star">★</span>
+        <span>ARCH LINUX / HYPRLAND</span>
+        <span class="star">★</span>
+        <span>ISO/IEC 27001</span>
+        <span class="star">★</span>
+        <span>THREE.JS 3D</span>
+        <span class="star">★</span>
+        <span>UNAM ILO, PERU</span>
+        <span class="star">★</span>
+        <span>FULL-STACK ENGINEERING</span>
+        <span class="star">★</span>
+        <span>KOTLIN & ANDROID</span>
+        <span class="star">★</span>
+        <span>ARCH LINUX / HYPRLAND</span>
+        <span class="star">★</span>
+        <span>ISO/IEC 27001</span>
+        <span class="star">★</span>
+        <span>THREE.JS 3D</span>
+        <span class="star">★</span>
+        <span>UNAM ILO, PERU</span>
+        <span class="star">★</span>
+      </div>
+    </div>
+
+    <!-- Neobrutalist Bento Grid: About & Live Status -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" data-i18n="about.tag">// 01. ABOUT ME</span>
+          <span class="section-tag nb-yellow" data-i18n="about.tag">// 01. ABOUT ME</span>
           <h2 class="section-title" data-i18n="about.title">Driven by Engineering & Innovation</h2>
         </div>
 
         <div class="bento-grid">
           
           <!-- Bento Box 1: Core Academic & Focus (Span 2 cols) -->
-          <div class="bento-item bento-col-2 tilt-element liquid-card">
+          <div class="bento-item bento-col-2 nb-card nb-white">
             <div class="bento-header">
-              <div class="about-icon-box text-amber"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="about-icon-box nb-yellow"><i class="fa-solid fa-graduation-cap"></i></div>
               <span class="bento-tag">UNAM • 2020 — PRESENT</span>
             </div>
             <h3 data-i18n="about.card1.title">Academic Journey & Software Architecture</h3>
@@ -236,16 +275,16 @@
               Focused on software architecture, relational & distributed databases, and information security standards like <strong>ISO/IEC 27001</strong>.
             </p>
             <div class="bento-chips">
-              <span class="bento-chip"><i class="fa-solid fa-shield-halved text-purple"></i> ISO/IEC 27001</span>
-              <span class="bento-chip"><i class="fa-solid fa-diagram-project text-cyan"></i> Client-Server Arch</span>
-              <span class="bento-chip"><i class="fa-solid fa-database text-emerald"></i> SQL / NoSQL</span>
+              <span class="bento-chip nb-lilac"><i class="fa-solid fa-shield-halved"></i> ISO/IEC 27001</span>
+              <span class="bento-chip nb-cyan"><i class="fa-solid fa-diagram-project"></i> Client-Server Arch</span>
+              <span class="bento-chip nb-lime"><i class="fa-solid fa-database"></i> SQL / NoSQL</span>
             </div>
           </div>
 
           <!-- Bento Box 2: Live Local Time & Location (Span 1 col) -->
-          <div class="bento-item bento-col-1 tilt-element liquid-card">
+          <div class="bento-item bento-col-1 nb-card nb-yellow">
             <div class="bento-header">
-              <div class="about-icon-box text-cyan"><i class="fa-solid fa-clock"></i></div>
+              <div class="about-icon-box nb-white"><i class="fa-solid fa-clock"></i></div>
               <span id="status-live-dot" class="status-live-dot"><span class="pulse-dot"></span> Online</span>
             </div>
             <h3>Local Time & Base</h3>
@@ -253,32 +292,32 @@
               <span id="live-time-display" class="live-time-val">--:--:--</span>
               <span class="live-tz">UTC-5 (Ilo, Peru)</span>
             </div>
-            <div class="bento-chips" style="margin-top: 8px;">
-              <span class="bento-chip"><i class="fa-solid fa-signal text-emerald"></i> 12ms Latency</span>
-              <span class="bento-chip"><i class="fa-solid fa-globe text-cyan"></i> Remote / Hybrid</span>
+            <div class="bento-chips" style="margin-top: 12px;">
+              <span class="bento-chip nb-white"><i class="fa-solid fa-signal"></i> 12ms Latency</span>
+              <span class="bento-chip nb-white"><i class="fa-solid fa-globe"></i> Remote / Hybrid</span>
             </div>
           </div>
 
           <!-- Bento Box 3: Open Source & Linux Power User (Span 1 col) -->
-          <div class="bento-item bento-col-1 tilt-element liquid-card">
+          <div class="bento-item bento-col-1 nb-card nb-cyan">
             <div class="bento-header">
-              <div class="about-icon-box text-amber"><i class="fa-brands fa-linux"></i></div>
-              <span class="bento-tag">Wayland • Hyprland</span>
+              <div class="about-icon-box nb-white"><i class="fa-brands fa-linux"></i></div>
+              <span class="bento-tag nb-white">Wayland • Hyprland</span>
             </div>
             <h3 data-i18n="about.card3.title">Open-Source & Linux</h3>
             <p data-i18n="about.card3.desc">
               Active Linux power user. I develop native widgets, MPRIS controllers, and Miracast tools in <strong>QML, D-Bus, and Bash</strong>.
             </p>
             <div class="bento-chips">
-              <span class="bento-chip"><i class="fa-solid fa-terminal text-amber"></i> Omarchy</span>
-              <span class="bento-chip"><i class="fa-solid fa-sliders text-cyan"></i> Hyprland</span>
+              <span class="bento-chip nb-white"><i class="fa-solid fa-terminal"></i> Omarchy</span>
+              <span class="bento-chip nb-white"><i class="fa-solid fa-sliders"></i> Hyprland</span>
             </div>
           </div>
 
           <!-- Bento Box 4: Software Craftsmanship (Span 2 cols) -->
-          <div class="bento-item bento-col-2 tilt-element liquid-card">
+          <div class="bento-item bento-col-2 nb-card nb-white">
             <div class="bento-header">
-              <div class="about-icon-box text-emerald"><i class="fa-solid fa-laptop-code"></i></div>
+              <div class="about-icon-box nb-lime"><i class="fa-solid fa-laptop-code"></i></div>
               <span class="bento-tag">Full-Stack & Mobile</span>
             </div>
             <h3 data-i18n="about.card2.title">Software Craftsmanship</h3>
@@ -287,9 +326,9 @@
               Clean code, modular architecture, and high performance.
             </p>
             <div class="bento-chips">
-              <span class="bento-chip"><i class="fa-brands fa-react text-cyan"></i> React & Node</span>
-              <span class="bento-chip"><i class="fa-brands fa-android text-emerald"></i> Kotlin</span>
-              <span class="bento-chip"><i class="fa-solid fa-bolt text-amber"></i> Clean Arch</span>
+              <span class="bento-chip nb-cyan"><i class="fa-brands fa-react"></i> React & Node</span>
+              <span class="bento-chip nb-lime"><i class="fa-brands fa-android"></i> Kotlin</span>
+              <span class="bento-chip nb-yellow"><i class="fa-solid fa-bolt"></i> Clean Arch</span>
             </div>
           </div>
 
@@ -301,7 +340,7 @@
     <section id="projects" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" data-i18n="projects.tag">// 02. PORTFOLIO</span>
+          <span class="section-tag nb-coral" data-i18n="projects.tag">// 02. PORTFOLIO</span>
           <h2 class="section-title" data-i18n="projects.title">Featured Projects</h2>
           <p class="section-subtitle" data-i18n="projects.subtitle">Real-world applications, campus systems, and open-source contributions. Click any project for architecture details & code.</p>
         </div>
@@ -316,11 +355,11 @@
         </div>
 
         <!-- Projects Grid -->
-        <div class="projects-grid">
+        <div class="projects-grid" id="projects-grid">
           
           <!-- Project 1: UNAMConnect -->
-          <article class="project-card tilt-element liquid-card" data-category="web" data-project-id="unamconnect">
-            <div class="project-window-bar">
+          <article class="project-card nb-card nb-white" data-category="web" data-project-id="unamconnect">
+            <div class="project-window-bar nb-yellow">
               <div class="window-dots">
                 <span class="w-dot w-red"></span>
                 <span class="w-dot w-yellow"></span>
@@ -331,35 +370,37 @@
                 <i class="fa-regular fa-clone"></i>
               </button>
             </div>
-            <div class="project-header">
-              <div class="project-folder">
-                <i class="fa-regular fa-folder-open text-amber"></i>
-                <span class="project-year">2026</span>
+            <div class="project-body">
+              <div class="project-header">
+                <div class="project-folder">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <span class="project-year">2026</span>
+                </div>
+                <div class="project-links">
+                  <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
+                  <a href="https://github.com/JeffCortez23/UNAMConnect" target="_blank" rel="noopener noreferrer" aria-label="UNAMConnect GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
               </div>
-              <div class="project-links">
-                <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
-                <a href="https://github.com/JeffCortez23/UNAMConnect" target="_blank" rel="noopener noreferrer" aria-label="UNAMConnect GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
+              <h3 class="project-title" data-i18n="proj.unamconnect.title">UNAMConnect</h3>
+              <p class="project-desc" data-i18n="proj.unamconnect.desc">
+                Academic Student Trajectory & Peer Tutoring Portal. A full-stack university information system 
+                designed to track student lifecycle, monitor academic analytics, and manage peer tutoring sessions.
+              </p>
+              <div class="project-tech-list">
+                <span class="clickable-skill" data-skill="TypeScript">TypeScript</span>
+                <span class="clickable-skill" data-skill="React">React</span>
+                <span class="clickable-skill" data-skill="Node.js">Node.js</span>
+                <span class="clickable-skill" data-skill="SQL">SQL</span>
+                <span class="clickable-skill" data-skill="REST API">REST API</span>
               </div>
-            </div>
-            <h3 class="project-title" data-i18n="proj.unamconnect.title">UNAMConnect</h3>
-            <p class="project-desc" data-i18n="proj.unamconnect.desc">
-              Academic Student Trajectory & Peer Tutoring Portal. A full-stack university information system 
-              designed to track student lifecycle, monitor academic analytics, and manage peer tutoring sessions.
-            </p>
-            <div class="project-tech-list">
-              <span class="clickable-skill" data-skill="TypeScript">TypeScript</span>
-              <span class="clickable-skill" data-skill="React">React</span>
-              <span class="clickable-skill" data-skill="Node.js">Node.js</span>
-              <span class="clickable-skill" data-skill="SQL">SQL</span>
-              <span class="clickable-skill" data-skill="REST API">REST API</span>
             </div>
           </article>
 
           <!-- Project 2: UNAMRide -->
-          <article class="project-card tilt-element liquid-card" data-category="mobile" data-project-id="unamride">
-            <div class="project-window-bar">
+          <article class="project-card nb-card nb-white" data-category="mobile" data-project-id="unamride">
+            <div class="project-window-bar nb-lime">
               <div class="window-dots">
                 <span class="w-dot w-red"></span>
                 <span class="w-dot w-yellow"></span>
@@ -370,35 +411,37 @@
                 <i class="fa-regular fa-clone"></i>
               </button>
             </div>
-            <div class="project-header">
-              <div class="project-folder">
-                <i class="fa-regular fa-folder-open text-amber"></i>
-                <span class="project-year">2025 – 2026</span>
+            <div class="project-body">
+              <div class="project-header">
+                <div class="project-folder">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <span class="project-year">2025 – 2026</span>
+                </div>
+                <div class="project-links">
+                  <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
+                  <a href="https://github.com/JeffCortez23/UNAMRide" target="_blank" rel="noopener noreferrer" aria-label="UNAMRide GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
               </div>
-              <div class="project-links">
-                <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
-                <a href="https://github.com/JeffCortez23/UNAMRide" target="_blank" rel="noopener noreferrer" aria-label="UNAMRide GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
+              <h3 class="project-title" data-i18n="proj.unamride.title">UNAMRide</h3>
+              <p class="project-desc" data-i18n="proj.unamride.desc">
+                Native Android carpooling and campus mobility application connecting students for safe, eco-friendly 
+                university transit with real-time Firebase sync and geolocation routing.
+              </p>
+              <div class="project-tech-list">
+                <span class="clickable-skill" data-skill="Kotlin">Kotlin</span>
+                <span class="clickable-skill" data-skill="Java">Java</span>
+                <span class="clickable-skill" data-skill="Android SDK">Android SDK</span>
+                <span class="clickable-skill" data-skill="Firebase">Firebase</span>
+                <span class="clickable-skill" data-skill="Material 3">Material 3</span>
               </div>
-            </div>
-            <h3 class="project-title" data-i18n="proj.unamride.title">UNAMRide</h3>
-            <p class="project-desc" data-i18n="proj.unamride.desc">
-              Native Android carpooling and campus mobility application connecting students for safe, eco-friendly 
-              university transit with real-time Firebase sync and geolocation routing.
-            </p>
-            <div class="project-tech-list">
-              <span class="clickable-skill" data-skill="Kotlin">Kotlin</span>
-              <span class="clickable-skill" data-skill="Java">Java</span>
-              <span class="clickable-skill" data-skill="Android SDK">Android SDK</span>
-              <span class="clickable-skill" data-skill="Firebase">Firebase</span>
-              <span class="clickable-skill" data-skill="Material 3">Material 3</span>
             </div>
           </article>
 
           <!-- Project 3: Omarchy Vibez -->
-          <article class="project-card tilt-element liquid-card" data-category="linux" data-project-id="omarchy-vibez">
-            <div class="project-window-bar">
+          <article class="project-card nb-card nb-white" data-category="linux" data-project-id="omarchy-vibez">
+            <div class="project-window-bar nb-cyan">
               <div class="window-dots">
                 <span class="w-dot w-red"></span>
                 <span class="w-dot w-yellow"></span>
@@ -409,34 +452,36 @@
                 <i class="fa-regular fa-clone"></i>
               </button>
             </div>
-            <div class="project-header">
-              <div class="project-folder">
-                <i class="fa-regular fa-folder-open text-amber"></i>
-                <span class="project-year">2026</span>
+            <div class="project-body">
+              <div class="project-header">
+                <div class="project-folder">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <span class="project-year">2026</span>
+                </div>
+                <div class="project-links">
+                  <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
+                  <a href="https://github.com/JeffCortez23/omarchy-vibez" target="_blank" rel="noopener noreferrer" aria-label="Omarchy Vibez GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
               </div>
-              <div class="project-links">
-                <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
-                <a href="https://github.com/JeffCortez23/omarchy-vibez" target="_blank" rel="noopener noreferrer" aria-label="Omarchy Vibez GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
+              <h3 class="project-title" data-i18n="proj.vibez.title">Omarchy Vibez</h3>
+              <p class="project-desc" data-i18n="proj.vibez.desc">
+                Native MPRIS music status bar controller for Omarchy/Hyprland with real-time metadata, 
+                Apple Music CDN album art caching, seekable scrub bar, and persistent background session management.
+              </p>
+              <div class="project-tech-list">
+                <span class="clickable-skill" data-skill="QML">QML</span>
+                <span class="clickable-skill" data-skill="D-Bus MPRIS">D-Bus MPRIS</span>
+                <span class="clickable-skill" data-skill="Bash">Bash</span>
+                <span class="clickable-skill" data-skill="Tmux">Tmux</span>
               </div>
-            </div>
-            <h3 class="project-title" data-i18n="proj.vibez.title">Omarchy Vibez</h3>
-            <p class="project-desc" data-i18n="proj.vibez.desc">
-              Native MPRIS music status bar controller for Omarchy/Hyprland with real-time metadata, 
-              Apple Music CDN album art caching, seekable scrub bar, and persistent background session management.
-            </p>
-            <div class="project-tech-list">
-              <span class="clickable-skill" data-skill="QML">QML</span>
-              <span class="clickable-skill" data-skill="D-Bus MPRIS">D-Bus MPRIS</span>
-              <span class="clickable-skill" data-skill="Bash">Bash</span>
-              <span class="clickable-skill" data-skill="Tmux">Tmux</span>
             </div>
           </article>
 
           <!-- Project 4: Projector & Cast -->
-          <article class="project-card tilt-element liquid-card" data-category="linux" data-project-id="projector-cast">
-            <div class="project-window-bar">
+          <article class="project-card nb-card nb-white" data-category="linux" data-project-id="projector-cast">
+            <div class="project-window-bar nb-lilac">
               <div class="window-dots">
                 <span class="w-dot w-red"></span>
                 <span class="w-dot w-yellow"></span>
@@ -447,35 +492,37 @@
                 <i class="fa-regular fa-clone"></i>
               </button>
             </div>
-            <div class="project-header">
-              <div class="project-folder">
-                <i class="fa-regular fa-folder-open text-amber"></i>
-                <span class="project-year">2026</span>
+            <div class="project-body">
+              <div class="project-header">
+                <div class="project-folder">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <span class="project-year">2026</span>
+                </div>
+                <div class="project-links">
+                  <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
+                  <a href="https://github.com/JeffCortez23/omarchy-projector-cast" target="_blank" rel="noopener noreferrer" aria-label="Projector Cast GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
               </div>
-              <div class="project-links">
-                <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
-                <a href="https://github.com/JeffCortez23/omarchy-projector-cast" target="_blank" rel="noopener noreferrer" aria-label="Projector Cast GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
+              <h3 class="project-title" data-i18n="proj.cast.title">Omarchy Projector & Cast</h3>
+              <p class="project-desc" data-i18n="proj.cast.desc">
+                1-click Miracast screen mirroring widget for projectors and smart TVs with aspect-ratio presets (16:10, 16:9, 3:2), 
+                HiDPI auto-scaling, custom resolution input, and 8-language localization.
+              </p>
+              <div class="project-tech-list">
+                <span class="clickable-skill" data-skill="QML">QML</span>
+                <span class="clickable-skill" data-skill="Hyprland">Hyprland</span>
+                <span class="clickable-skill" data-skill="Miracast">Miracast</span>
+                <span class="clickable-skill" data-skill="JavaScript">JavaScript</span>
+                <span class="clickable-skill" data-skill="I18n">I18n</span>
               </div>
-            </div>
-            <h3 class="project-title" data-i18n="proj.cast.title">Omarchy Projector & Cast</h3>
-            <p class="project-desc" data-i18n="proj.cast.desc">
-              1-click Miracast screen mirroring widget for projectors and smart TVs with aspect-ratio presets (16:10, 16:9, 3:2), 
-              HiDPI auto-scaling, custom resolution input, and 8-language localization.
-            </p>
-            <div class="project-tech-list">
-              <span class="clickable-skill" data-skill="QML">QML</span>
-              <span class="clickable-skill" data-skill="Hyprland">Hyprland</span>
-              <span class="clickable-skill" data-skill="Miracast">Miracast</span>
-              <span class="clickable-skill" data-skill="JavaScript">JavaScript</span>
-              <span class="clickable-skill" data-skill="I18n">I18n</span>
             </div>
           </article>
 
           <!-- Project 5: LechuBOT -->
-          <article class="project-card tilt-element liquid-card" data-category="hardware" data-project-id="lechubot">
-            <div class="project-window-bar">
+          <article class="project-card nb-card nb-white" data-category="hardware" data-project-id="lechubot">
+            <div class="project-window-bar nb-coral">
               <div class="window-dots">
                 <span class="w-dot w-red"></span>
                 <span class="w-dot w-yellow"></span>
@@ -486,34 +533,36 @@
                 <i class="fa-regular fa-clone"></i>
               </button>
             </div>
-            <div class="project-header">
-              <div class="project-folder">
-                <i class="fa-regular fa-folder-open text-amber"></i>
-                <span class="project-year">2025</span>
+            <div class="project-body">
+              <div class="project-header">
+                <div class="project-folder">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <span class="project-year">2025</span>
+                </div>
+                <div class="project-links">
+                  <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
+                  <a href="https://github.com/JeffCortez23/LechuBOT" target="_blank" rel="noopener noreferrer" aria-label="LechuBOT GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
               </div>
-              <div class="project-links">
-                <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
-                <a href="https://github.com/JeffCortez23/LechuBOT" target="_blank" rel="noopener noreferrer" aria-label="LechuBOT GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
+              <h3 class="project-title" data-i18n="proj.lechubot.title">LechuBOT</h3>
+              <p class="project-desc" data-i18n="proj.lechubot.desc">
+                Autonomous line-follower robotics system built with Arduino MEGA, L9110 motor controllers, 
+                infrared array sensors, and ultrasonic collision detection algorithms.
+              </p>
+              <div class="project-tech-list">
+                <span class="clickable-skill" data-skill="C++">C++</span>
+                <span class="clickable-skill" data-skill="Arduino MEGA">Arduino MEGA</span>
+                <span class="clickable-skill" data-skill="Robotics">Robotics</span>
+                <span class="clickable-skill" data-skill="Sensors">Sensors</span>
               </div>
-            </div>
-            <h3 class="project-title" data-i18n="proj.lechubot.title">LechuBOT</h3>
-            <p class="project-desc" data-i18n="proj.lechubot.desc">
-              Autonomous line-follower robotics system built with Arduino MEGA, L9110 motor controllers, 
-              infrared array sensors, and ultrasonic collision detection algorithms.
-            </p>
-            <div class="project-tech-list">
-              <span class="clickable-skill" data-skill="C++">C++</span>
-              <span class="clickable-skill" data-skill="Arduino MEGA">Arduino MEGA</span>
-              <span class="clickable-skill" data-skill="Robotics">Robotics</span>
-              <span class="clickable-skill" data-skill="Sensors">Sensors</span>
             </div>
           </article>
 
           <!-- Project 6: Fix Sims 4 Linux -->
-          <article class="project-card tilt-element liquid-card" data-category="linux" data-project-id="fix-sims">
-            <div class="project-window-bar">
+          <article class="project-card nb-card nb-white" data-category="linux" data-project-id="fix-sims">
+            <div class="project-window-bar nb-yellow">
               <div class="window-dots">
                 <span class="w-dot w-red"></span>
                 <span class="w-dot w-yellow"></span>
@@ -524,28 +573,30 @@
                 <i class="fa-regular fa-clone"></i>
               </button>
             </div>
-            <div class="project-header">
-              <div class="project-folder">
-                <i class="fa-regular fa-folder-open text-amber"></i>
-                <span class="project-year">2026</span>
+            <div class="project-body">
+              <div class="project-header">
+                <div class="project-folder">
+                  <i class="fa-regular fa-folder-open"></i>
+                  <span class="project-year">2026</span>
+                </div>
+                <div class="project-links">
+                  <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
+                  <a href="https://github.com/JeffCortez23/Fix_Sims_4_Linux" target="_blank" rel="noopener noreferrer" aria-label="Fix Sims 4 GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
               </div>
-              <div class="project-links">
-                <button class="project-detail-btn" title="Inspect Architecture & Code"><i class="fa-solid fa-code"></i></button>
-                <a href="https://github.com/JeffCortez23/Fix_Sims_4_Linux" target="_blank" rel="noopener noreferrer" aria-label="Fix Sims 4 GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
+              <h3 class="project-title" data-i18n="proj.sims.title">Fix Sims 4 Linux</h3>
+              <p class="project-desc" data-i18n="proj.sims.desc">
+                Automated DLC manager, cache cleaner, and compatibility health-check script for Linux & Steam Deck 
+                running Proton / Wine compatibility layers.
+              </p>
+              <div class="project-tech-list">
+                <span class="clickable-skill" data-skill="Shell Scripting">Shell Scripting</span>
+                <span class="clickable-skill" data-skill="Proton / Wine">Proton / Wine</span>
+                <span class="clickable-skill" data-skill="Steam Deck">Steam Deck</span>
+                <span class="clickable-skill" data-skill="Linux">Linux</span>
               </div>
-            </div>
-            <h3 class="project-title" data-i18n="proj.sims.title">Fix Sims 4 Linux</h3>
-            <p class="project-desc" data-i18n="proj.sims.desc">
-              Automated DLC manager, cache cleaner, and compatibility health-check script for Linux & Steam Deck 
-              running Proton / Wine compatibility layers.
-            </p>
-            <div class="project-tech-list">
-              <span class="clickable-skill" data-skill="Shell Scripting">Shell Scripting</span>
-              <span class="clickable-skill" data-skill="Proton / Wine">Proton / Wine</span>
-              <span class="clickable-skill" data-skill="Steam Deck">Steam Deck</span>
-              <span class="clickable-skill" data-skill="Linux">Linux</span>
             </div>
           </article>
 
@@ -557,68 +608,73 @@
     <section id="github-stats" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">// 03. OPEN SOURCE</span>
+          <div class="section-tag-row">
+            <span class="section-tag nb-cyan">// 03. OPEN SOURCE</span>
+            <span class="gh-live-pill nb-lime" id="gh-sync-badge">
+              <span class="pulse-dot"></span> <span id="gh-sync-text">LIVE GITHUB API SYNC</span>
+            </span>
+          </div>
           <h2 class="section-title" data-i18n="gh.title">GitHub & Ecosystem Insights</h2>
-          <p class="section-subtitle" data-i18n="gh.subtitle">Direct analytics and repository metrics from @JeffCortez23.</p>
+          <p class="section-subtitle" data-i18n="gh.subtitle">Direct live analytics and repository metrics synced automatically from @JeffCortez23.</p>
         </div>
 
         <div class="gh-insights-grid">
           
-          <div class="gh-stat-card tilt-element liquid-card">
-            <div class="gh-stat-icon text-amber"><i class="fa-solid fa-code-branch"></i></div>
+          <div class="gh-stat-card nb-card nb-yellow">
+            <div class="gh-stat-icon nb-white"><i class="fa-solid fa-code-branch"></i></div>
             <div class="gh-stat-info">
-              <span class="gh-stat-num">12+</span>
+              <span class="gh-stat-num" id="gh-repos-count">12+</span>
               <span class="gh-stat-label" data-i18n="gh.repos">Public Repositories</span>
             </div>
           </div>
 
-          <div class="gh-stat-card tilt-element liquid-card">
-            <div class="gh-stat-icon text-cyan"><i class="fa-solid fa-terminal"></i></div>
+          <div class="gh-stat-card nb-card nb-cyan">
+            <div class="gh-stat-icon nb-white"><i class="fa-solid fa-star"></i></div>
             <div class="gh-stat-info">
-              <span class="gh-stat-num">Arch Linux</span>
-              <span class="gh-stat-label">Primary Daily Driver</span>
+              <span class="gh-stat-num" id="gh-stars-count">—</span>
+              <span class="gh-stat-label" id="gh-stars-label">GitHub Stars Earned</span>
             </div>
           </div>
 
-          <div class="gh-stat-card tilt-element liquid-card">
-            <div class="gh-stat-icon text-emerald"><i class="fa-solid fa-code-commit"></i></div>
+          <div class="gh-stat-card nb-card nb-lime">
+            <div class="gh-stat-icon nb-white"><i class="fa-solid fa-code-commit"></i></div>
             <div class="gh-stat-info">
-              <span class="gh-stat-num">Active</span>
-              <span class="gh-stat-label" data-i18n="gh.activity">Weekly Contribution Cycle</span>
+              <span class="gh-stat-num" id="gh-activity-val">Active</span>
+              <span class="gh-stat-label" id="gh-activity-label" data-i18n="gh.activity">Latest GitHub Push</span>
             </div>
           </div>
 
-          <div class="gh-stat-card tilt-element liquid-card">
-            <div class="gh-stat-icon text-purple"><i class="fa-solid fa-globe"></i></div>
+          <div class="gh-stat-card nb-card nb-lilac">
+            <div class="gh-stat-icon nb-white"><i class="fa-solid fa-users"></i></div>
             <div class="gh-stat-info">
-              <span class="gh-stat-num">UNAM</span>
-              <span class="gh-stat-label">Engineering Campus</span>
+              <span class="gh-stat-num" id="gh-followers-count">UNAM</span>
+              <span class="gh-stat-label" id="gh-followers-label">GitHub Followers</span>
             </div>
           </div>
 
         </div>
 
         <!-- Language Distribution Bar -->
-        <div class="gh-lang-bar-card tilt-element liquid-card">
+        <div class="gh-lang-bar-card nb-card nb-white">
           <div class="gh-lang-header">
-            <h4><i class="fa-solid fa-chart-pie text-amber"></i> <span data-i18n="gh.lang_breakdown">Core Codebase Language Distribution</span></h4>
-            <a href="https://github.com/JeffCortez23" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+            <h4><i class="fa-solid fa-chart-pie"></i> <span data-i18n="gh.lang_breakdown">Core Codebase Language Distribution</span></h4>
+            <a href="https://github.com/JeffCortez23" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-sm">
               <i class="fa-brands fa-github"></i> @JeffCortez23
             </a>
           </div>
-          <div class="lang-progress-bar">
-            <span style="width: 38%; background: #3178c6;" title="TypeScript (38%)"></span>
-            <span style="width: 26%; background: #a97bff;" title="Kotlin (26%)"></span>
-            <span style="width: 16%; background: #41cd52;" title="QML / Qt (16%)"></span>
-            <span style="width: 12%; background: #f34b7d;" title="C++ (12%)"></span>
-            <span style="width: 8%; background: #89e051;" title="Shell / Bash (8%)"></span>
+          <div class="lang-progress-bar" id="gh-lang-bar">
+            <span style="width: 38%; background: #38BDF8;" title="TypeScript (38%)"></span>
+            <span style="width: 26%; background: #C4B5FD;" title="Kotlin (26%)"></span>
+            <span style="width: 16%; background: #A3E635;" title="QML / Qt (16%)"></span>
+            <span style="width: 12%; background: #FF6B4A;" title="C++ (12%)"></span>
+            <span style="width: 8%; background: #FFD600;" title="Shell / Bash (8%)"></span>
           </div>
-          <div class="lang-legend">
-            <span><span class="dot-ind" style="background: #3178c6;"></span> TypeScript 38%</span>
-            <span><span class="dot-ind" style="background: #a97bff;"></span> Kotlin 26%</span>
-            <span><span class="dot-ind" style="background: #41cd52;"></span> QML 16%</span>
-            <span><span class="dot-ind" style="background: #f34b7d;"></span> C++ 12%</span>
-            <span><span class="dot-ind" style="background: #89e051;"></span> Shell 8%</span>
+          <div class="lang-legend" id="gh-lang-legend">
+            <span><span class="dot-ind" style="background: #38BDF8;"></span> TypeScript 38%</span>
+            <span><span class="dot-ind" style="background: #C4B5FD;"></span> Kotlin 26%</span>
+            <span><span class="dot-ind" style="background: #A3E635;"></span> QML 16%</span>
+            <span><span class="dot-ind" style="background: #FF6B4A;"></span> C++ 12%</span>
+            <span><span class="dot-ind" style="background: #FFD600;"></span> Shell 8%</span>
           </div>
         </div>
 
@@ -629,15 +685,15 @@
     <section id="skills" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" data-i18n="skills.tag">// 04. CAPABILITIES</span>
+          <span class="section-tag nb-lime" data-i18n="skills.tag">// 04. CAPABILITIES</span>
           <h2 class="section-title" data-i18n="skills.title">Technical Skillset</h2>
           <p class="section-subtitle" data-i18n="skills.subtitle">Click any skill to instantly highlight the projects where I applied it.</p>
         </div>
 
         <div class="skills-grid">
           
-          <div class="skill-category tilt-element liquid-card">
-            <h3><i class="fa-solid fa-code text-amber"></i> <span data-i18n="skills.languages">Languages</span></h3>
+          <div class="skill-category nb-card nb-white">
+            <h3><span class="skill-cat-icon nb-yellow"><i class="fa-solid fa-code"></i></span> <span data-i18n="skills.languages">Languages</span></h3>
             <div class="skill-tags">
               <span class="tag clickable-skill" data-skill="JavaScript">JavaScript</span>
               <span class="tag clickable-skill" data-skill="TypeScript">TypeScript</span>
@@ -650,8 +706,8 @@
             </div>
           </div>
 
-          <div class="skill-category tilt-element liquid-card">
-            <h3><i class="fa-solid fa-layer-group text-cyan"></i> <span data-i18n="skills.frontend">Frontend & UI</span></h3>
+          <div class="skill-category nb-card nb-white">
+            <h3><span class="skill-cat-icon nb-cyan"><i class="fa-solid fa-layer-group"></i></span> <span data-i18n="skills.frontend">Frontend & UI</span></h3>
             <div class="skill-tags">
               <span class="tag clickable-skill" data-skill="React">React</span>
               <span class="tag clickable-skill" data-skill="HTML5">HTML5 & CSS3</span>
@@ -662,8 +718,8 @@
             </div>
           </div>
 
-          <div class="skill-category tilt-element liquid-card">
-            <h3><i class="fa-solid fa-server text-emerald"></i> <span data-i18n="skills.backend">Backend & Databases</span></h3>
+          <div class="skill-category nb-card nb-white">
+            <h3><span class="skill-cat-icon nb-lime"><i class="fa-solid fa-server"></i></span> <span data-i18n="skills.backend">Backend & Databases</span></h3>
             <div class="skill-tags">
               <span class="tag clickable-skill" data-skill="Node.js">Node.js</span>
               <span class="tag clickable-skill" data-skill="Express">Express</span>
@@ -674,8 +730,8 @@
             </div>
           </div>
 
-          <div class="skill-category tilt-element liquid-card">
-            <h3><i class="fa-solid fa-shield-halved text-purple"></i> <span data-i18n="skills.devops">DevOps & Security</span></h3>
+          <div class="skill-category nb-card nb-white">
+            <h3><span class="skill-cat-icon nb-lilac"><i class="fa-solid fa-shield-halved"></i></span> <span data-i18n="skills.devops">DevOps & Security</span></h3>
             <div class="skill-tags">
               <span class="tag clickable-skill" data-skill="Git">Git & GitHub</span>
               <span class="tag clickable-skill" data-skill="Linux">Linux / Hyprland</span>
@@ -694,16 +750,16 @@
     <section id="experience" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag" data-i18n="timeline.tag">// 05. TRAJECTORY</span>
+          <span class="section-tag nb-lilac" data-i18n="timeline.tag">// 05. TRAJECTORY</span>
           <h2 class="section-title" data-i18n="timeline.title">Education & Timeline</h2>
         </div>
 
         <div class="timeline">
           
           <div class="timeline-item">
-            <div class="timeline-dot"></div>
+            <div class="timeline-dot nb-yellow"></div>
             <div class="timeline-date">2020 — PRESENT</div>
-            <div class="timeline-content tilt-element liquid-card">
+            <div class="timeline-content nb-card nb-white">
               <h3 data-i18n="timeline.unam.title">B.S. in Systems & Computer Engineering</h3>
               <h4 data-i18n="timeline.unam.org">Universidad Nacional de Moquegua (UNAM) — Ilo, Peru</h4>
               <p data-i18n="timeline.unam.desc">Undergraduate degree track with coursework in software engineering, database administration, system design, operating systems, and computer networks. Expected graduation within 4 semesters.</p>
@@ -711,9 +767,9 @@
           </div>
 
           <div class="timeline-item">
-            <div class="timeline-dot"></div>
+            <div class="timeline-dot nb-lilac"></div>
             <div class="timeline-date">APR. 2024</div>
-            <div class="timeline-content tilt-element liquid-card">
+            <div class="timeline-content nb-card nb-white">
               <h3 data-i18n="timeline.iso.title">ISO/IEC 27001 Information Security Workshop</h3>
               <h4 data-i18n="timeline.iso.org">Hacker Mentor Cybersecurity Academy</h4>
               <p data-i18n="timeline.iso.desc">Specialized training in information security management systems (ISMS), risk assessment methodologies, access control, and incident response frameworks.</p>
@@ -721,9 +777,9 @@
           </div>
 
           <div class="timeline-item">
-            <div class="timeline-dot"></div>
+            <div class="timeline-dot nb-cyan"></div>
             <div class="timeline-date">MAY. 2024 — AUG. 2024</div>
-            <div class="timeline-content tilt-element liquid-card">
+            <div class="timeline-content nb-card nb-white">
               <h3 data-i18n="timeline.rom.title">Sales Promoter & Customer Operations</h3>
               <h4 data-i18n="timeline.rom.org">ROM Outsourcing S.A.C. — Ilo, Peru</h4>
               <p data-i18n="timeline.rom.desc">Direct commercial advice, customer negotiation, problem resolution, and point-of-sale goal fulfillment.</p>
@@ -731,9 +787,9 @@
           </div>
 
           <div class="timeline-item">
-            <div class="timeline-dot"></div>
+            <div class="timeline-dot nb-lime"></div>
             <div class="timeline-date">FEB. 2023 — MAR. 2024</div>
-            <div class="timeline-content tilt-element liquid-card">
+            <div class="timeline-content nb-card nb-white">
               <h3 data-i18n="timeline.footloose.title">Sales Advisor, Trainee & Cashier</h3>
               <h4 data-i18n="timeline.footloose.org">Inversiones Rubin's S.A.C. (Footloose) — Ilo, Peru</h4>
               <p data-i18n="timeline.footloose.desc">Transactional POS systems operations, customer retention, cash reconciliation, and cross-functional team coordination under fast-paced retail environments.</p>
@@ -741,9 +797,9 @@
           </div>
 
           <div class="timeline-item">
-            <div class="timeline-dot"></div>
+            <div class="timeline-dot nb-coral"></div>
             <div class="timeline-date">APR. 2019 — OCT. 2019</div>
-            <div class="timeline-content tilt-element liquid-card">
+            <div class="timeline-content nb-card nb-white">
               <h3 data-i18n="timeline.instructor.title">Hardware & Mobile Device Instructor</h3>
               <h4 data-i18n="timeline.instructor.org">Instituto Técnico Interamericano — Ilo, Peru</h4>
               <p data-i18n="timeline.instructor.desc">Taught theoretical and hands-on laboratory classes on hardware diagnosis, micro-soldering, circuit troubleshooting, and mobile architecture for over 20 students.</p>
@@ -757,8 +813,8 @@
     <!-- Contact Section with Quick Message Builder -->
     <section id="contact" class="section contact-section">
       <div class="container">
-        <div class="contact-card liquid-card">
-          <span class="section-tag" data-i18n="contact.tag">// 06. GET IN TOUCH</span>
+        <div class="contact-card nb-card nb-yellow">
+          <span class="section-tag nb-white" data-i18n="contact.tag">// 06. GET IN TOUCH</span>
           <h2 class="contact-title" data-i18n="contact.title">Let's Build Something Great Together</h2>
           <p class="contact-subtitle" data-i18n="contact.subtitle">
             I am currently open to <strong>Pre-Professional Internships, Junior Software Developer roles, or collaborative open-source projects</strong>. 
@@ -766,20 +822,20 @@
           </p>
 
           <!-- Quick Email Template Selector (Bilingual) -->
-          <div class="quick-mail-box liquid-glass-card">
+          <div class="quick-mail-box nb-card nb-white">
             <span class="quick-mail-label" id="quick-mail-label">
-              <i class="fa-solid fa-bolt text-amber"></i> <span data-i18n="contact.quick_mail_label">Quick Email Presets:</span>
+              <i class="fa-solid fa-bolt"></i> <span data-i18n="contact.quick_mail_label">Quick Email Presets:</span>
             </span>
             <div class="quick-mail-chips">
-              <button class="chip-btn liquid-glass-pill" id="chip-internship" data-mail="internship">🎓 Internship Offer</button>
-              <button class="chip-btn liquid-glass-pill" id="chip-interview" data-mail="interview">💼 Interview Request</button>
-              <button class="chip-btn liquid-glass-pill" id="chip-collab" data-mail="collab">🚀 Collaborate</button>
+              <button class="chip-btn nb-cyan" id="chip-internship" data-mail="internship">🎓 Internship Offer</button>
+              <button class="chip-btn nb-lime" id="chip-interview" data-mail="interview">💼 Interview Request</button>
+              <button class="chip-btn nb-coral" id="chip-collab" data-mail="collab">🚀 Collaborate</button>
             </div>
           </div>
 
           <div class="contact-methods">
-            <div class="contact-box liquid-glass-card" id="copy-email-btn" role="button" tabindex="0" title="Click to copy email address">
-              <i class="fa-regular fa-envelope text-amber"></i>
+            <div class="contact-box nb-card nb-white" id="copy-email-btn" role="button" tabindex="0" title="Click to copy email address">
+              <span class="contact-icon nb-yellow"><i class="fa-regular fa-envelope"></i></span>
               <div class="contact-details">
                 <span class="contact-label" data-i18n="contact.email_label">Email Address</span>
                 <span class="contact-val">jeffcortez2305@gmail.com</span>
@@ -787,8 +843,8 @@
               <span class="copy-badge"><i class="fa-regular fa-copy"></i> <span data-i18n="btn.copy">Copy</span></span>
             </div>
 
-            <a href="https://www.linkedin.com/in/jeff-cortez-6b4407338/" target="_blank" rel="noopener noreferrer" class="contact-box liquid-glass-card">
-              <i class="fa-brands fa-linkedin text-cyan"></i>
+            <a href="https://www.linkedin.com/in/jeff-cortez-6b4407338/" target="_blank" rel="noopener noreferrer" class="contact-box nb-card nb-white">
+              <span class="contact-icon nb-cyan"><i class="fa-brands fa-linkedin"></i></span>
               <div class="contact-details">
                 <span class="contact-label">LinkedIn</span>
                 <span class="contact-val">linkedin.com/in/jeff-cortez</span>
@@ -796,8 +852,8 @@
               <span class="copy-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="btn.visit">Visit</span></span>
             </a>
 
-            <a href="https://github.com/JeffCortez23" target="_blank" rel="noopener noreferrer" class="contact-box liquid-glass-card">
-              <i class="fa-brands fa-github text-emerald"></i>
+            <a href="https://github.com/JeffCortez23" target="_blank" rel="noopener noreferrer" class="contact-box nb-card nb-white">
+              <span class="contact-icon nb-lime"><i class="fa-brands fa-github"></i></span>
               <div class="contact-details">
                 <span class="contact-label">GitHub</span>
                 <span class="contact-val">github.com/JeffCortez23</span>
@@ -807,7 +863,7 @@
           </div>
 
           <div class="contact-location">
-            <i class="fa-solid fa-location-dot text-amber"></i>
+            <i class="fa-solid fa-location-dot"></i>
             <span data-i18n="contact.location">Based in <strong>Ilo, Moquegua, Peru</strong> • Available for Remote & Hybrid Opportunities</span>
           </div>
         </div>
@@ -819,9 +875,9 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-container">
-      <p>© 2026 Renzo Jeffrey Cortez Laura (<strong>ElYefris</strong>). Built with Three.js & Liquid Glass Architecture.</p>
+      <p>© 2026 Renzo Jeffrey Cortez Laura (<strong>ElYefris</strong>). Built with Three.js &amp; Neobrutalism Architecture.</p>
       <div class="footer-links">
-        <a href="#hero"><span data-i18n="footer.top">Back to Top</span> <i class="fa-solid fa-arrow-up"></i></a>
+        <a href="#hero" class="btn btn-white btn-sm"><span data-i18n="footer.top">Back to Top</span> <i class="fa-solid fa-arrow-up"></i></a>
       </div>
     </div>
   </footer>
@@ -829,8 +885,8 @@
   <!-- Three.js CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   
-  <!-- Custom Scripts with Cache Buster -->
-  <script src="three-scene.js?v=2.2"></script>
-  <script src="main.js?v=2.2"></script>
+  <!-- Custom Scripts -->
+  <script src="three-scene.js?v=4.0"></script>
+  <script src="main.js?v=4.0"></script>
 </body>
 </html>
