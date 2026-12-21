@@ -1092,7 +1092,7 @@ clean_wine_prefix() {
           🎉 <strong style="color: var(--emerald-400);">[SUCCESS] Offer Accepted!</strong><br>
           Connecting you directly to Jeffrey Cortez...<br>
           👉 Email: <a href="mailto:jeffcortez2305@gmail.com" style="color: var(--amber-400);">jeffcortez2305@gmail.com</a><br>
-          👉 LinkedIn: <a href="https://linkedin.com/in/jeff-cortez-6b4407338/" target="_blank" style="color: var(--cyan-400);">linkedin.com/in/jeff-cortez</a>
+          👉 LinkedIn: <a href="https://www.linkedin.com/in/jeffcortez23/" target="_blank" style="color: var(--cyan-400);">linkedin.com/in/jeffcortez23</a>
         `);
         showToast('🎉 Awesome! Reach out at jeffcortez2305@gmail.com');
         break;
@@ -1134,7 +1134,7 @@ clean_wine_prefix() {
         appendCLILine('output', `
           📬 <strong>Contact Info:</strong><br>
           • Email: <a href="mailto:jeffcortez2305@gmail.com" style="color: var(--amber-400);">jeffcortez2305@gmail.com</a><br>
-          • LinkedIn: <a href="https://linkedin.com/in/jeff-cortez-6b4407338/" target="_blank" style="color: var(--cyan-400);">linkedin.com/in/jeff-cortez</a><br>
+          • LinkedIn: <a href="https://www.linkedin.com/in/jeffcortez23/" target="_blank" style="color: var(--cyan-400);">linkedin.com/in/jeffcortez23</a><br>
           • GitHub: <a href="https://github.com/JeffCortez23" target="_blank" style="color: var(--emerald-400);">github.com/JeffCortez23</a>
         `);
         break;
