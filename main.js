@@ -1324,8 +1324,33 @@ clean_wine_prefix() {
   }
 
   // =========================================================================
-  // 15. SHAKE 3D BUTTON (TRIGGERS THREE.JS PHYSICS BURST)
+  // 15. SHAKE 3D BUTTON & THEME TOGGLE (ACID DARK <-> SWISS PAPER)
   // =========================================================================
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('nb_theme', theme);
+    if (themeIcon) {
+      themeIcon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+    if (typeof window.setNeobrutalistTheme === 'function') {
+      window.setNeobrutalistTheme(theme);
+    }
+  }
+
+  const savedTheme = localStorage.getItem('nb_theme') || 'dark';
+  applyTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      if (isSoundEnabled) playTone(next === 'light' ? 680 : 440, 'square', 0.09, 0.04);
+    });
+  }
+
   const burst3dBtn = document.getElementById('burst-3d-btn');
   if (burst3dBtn) {
     burst3dBtn.addEventListener('click', (e) => {

@@ -25,30 +25,29 @@
 
   const CORE_DARK = 0x111116;
   const VOLT = 0xd9ff00;
-  const MAGENTA = 0xff2e93;
-  const CYAN = 0x00f0ff;
+  const MAGENTA = 0xff479c;
+  const CYAN = 0x00e5ff;
   const CHALK = 0xf5f5f0;
-  const VIOLET = 0xb983ff;
+  const VIOLET = 0xc4b5fd;
 
   function createCyberBrutalistBlock(geometry, edgeColor, shadowColor, options = {}) {
     const group = new THREE.Group();
 
-    // Solid dark industrial core
     const coreMat = new THREE.MeshBasicMaterial({
       color: options.solidFill || CORE_DARK
     });
-    group.add(new THREE.Mesh(geometry, coreMat));
+    const coreMesh = new THREE.Mesh(geometry, coreMat);
+    group.add(coreMesh);
 
-    // Crisp bright neon architectural edge cage
     const edgesGeo = new THREE.EdgesGeometry(geometry, options.threshold || 15);
     const edgesMat = new THREE.LineBasicMaterial({ color: edgeColor });
     const cage = new THREE.LineSegments(edgesGeo, edgesMat);
     cage.scale.setScalar(1.015);
     group.add(cage);
 
-    // Offset brutalist neon 3D shadow block
+    let shMat = null;
     if (shadowColor !== null) {
-      const shMat = new THREE.MeshBasicMaterial({
+      shMat = new THREE.MeshBasicMaterial({
         color: shadowColor,
         transparent: true,
         opacity: 0.9
@@ -58,6 +57,16 @@
       shMesh.scale.setScalar(0.98);
       group.add(shMesh);
     }
+
+    group.userData = {
+      coreMat,
+      edgesMat,
+      shMat,
+      darkCore: options.solidFill || CORE_DARK,
+      darkEdge: edgeColor,
+      darkShadow: shadowColor,
+      lightCore: options.lightFill || edgeColor
+    };
 
     return group;
   }
@@ -207,6 +216,31 @@
       sc.burstSpin = 0.16 + Math.random() * 0.08;
     });
   });
+
+  // Dynamic Theme Switcher (Acid Dark <-> Canonical Swiss Paper)
+  window.setNeobrutalistTheme = function (theme) {
+    const isLight = theme === 'light';
+    const lightPalette = [0xffd23f, 0xff6b6b, 0x74b9ff, 0x88d498, 0xb8a9fa, 0xffffff];
+    sculptures.forEach((sc, idx) => {
+      const u = sc.group.userData;
+      if (!u) return;
+      if (isLight) {
+        u.coreMat.color.setHex(lightPalette[idx % lightPalette.length]);
+        u.edgesMat.color.setHex(0x000000);
+        if (u.shMat) u.shMat.color.setHex(0x000000);
+      } else {
+        u.coreMat.color.setHex(u.darkCore);
+        u.edgesMat.color.setHex(u.darkEdge);
+        if (u.shMat && u.darkShadow !== null) u.shMat.color.setHex(u.darkShadow);
+      }
+    });
+    grid.material.opacity = isLight ? 0.14 : 0.28;
+  };
+
+  // Apply initial theme if saved
+  if (document.documentElement.getAttribute('data-theme') === 'light') {
+    window.setNeobrutalistTheme('light');
+  }
 
   window.triggerNeobrutalistBurst = function () {
     spawnRing(0, 0, VOLT);

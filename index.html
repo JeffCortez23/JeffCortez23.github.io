@@ -35,11 +35,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=4.1">
+  <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body>
 
-  <!-- Brutalist Scroll Progress Bar -->
+  <!-- WCAG 2.2 Skip to Content Link -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Brutalist Scroll Progress Bar (Flat Solid Fill - Zero Gradients) -->
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
   <!-- Three.js Neobrutalism Canvas -->
@@ -113,8 +116,12 @@
         <a href="#experience" class="nav-link" data-i18n="nav.timeline">Timeline</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
         
-        <!-- Controls: Sound SFX, Language Toggle & Terminal -->
+        <!-- Controls: Theme, Sound SFX, Language Toggle & Terminal -->
         <div class="nav-controls">
+          <button class="ctrl-btn" id="theme-toggle" title="Toggle Acid Dark / Swiss Paper Theme" aria-label="Toggle theme">
+            <i class="fa-solid fa-sun" id="theme-icon"></i>
+          </button>
+
           <button class="ctrl-btn" id="sfx-toggle" title="Toggle Sound FX (Web Audio synthesizer)" aria-label="Toggle Sound FX">
             <i class="fa-solid fa-volume-xmark" id="sfx-icon"></i>
           </button>
@@ -143,7 +150,7 @@
   </header>
 
   <!-- Main Content -->
-  <main>
+  <main id="main-content">
     
     <!-- Hero Section -->
     <section id="hero" class="hero-section">
@@ -886,7 +893,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   
   <!-- Custom Scripts -->
-  <script src="three-scene.js?v=4.0"></script>
-  <script src="main.js?v=4.0"></script>
+  <script src="three-scene.js?v=5.0"></script>
+  <script src="main.js?v=5.0"></script>
 </body>
 </html>
